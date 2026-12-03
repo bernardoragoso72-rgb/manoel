@@ -738,3 +738,36 @@ body.painel-aberto { overflow: hidden; }
   .opcoes__rodape { padding-inline: 18px; }
   .carrinho-btn { width: 44px; height: 44px; }
 }
+
+/* formulário de finalização */
+.carrinho__dados { margin-top: 8px; padding-top: 6px; }
+.form__titulo { margin-top: 14px; font-size: 1.2rem; font-weight: 800; color: var(--vinho-noite); }
+.campo span small { font-weight: 600; color: var(--tinta-suave); }
+.campo { margin-top: 14px; }
+.form__linha { display: grid; grid-template-columns: 1fr 96px; gap: 10px; }
+.form__grupo { margin: 16px 0 0; padding: 0; border: 0; min-width: 0; }
+.form__grupo legend { padding: 0 0 8px; font-weight: 800; font-size: .92rem; color: var(--vinho-noite); }
+.form__obrig { color: var(--vinho); }
+.escolhas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.escolha {
+  display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 10px 12px;
+  border-radius: var(--raio-sm); background: var(--branco); cursor: pointer; font-weight: 700; font-size: .95rem; line-height: 1.2;
+  box-shadow: inset 0 0 0 1.5px var(--linha); transition: box-shadow .2s, background-color .2s;
+}
+.escolha:hover { box-shadow: inset 0 0 0 1.5px rgba(122, 31, 43, .4); }
+.escolha:has(input:checked) { box-shadow: inset 0 0 0 2px var(--vinho); background: #FFF9F3; }
+.escolha input { width: 18px; height: 18px; margin: 0; accent-color: var(--vinho); flex: none; }
+.form__erro { display: block; font-style: normal; font-size: .85rem; font-weight: 700; color: #B42318; min-height: 0; }
+.form__erro:empty { display: none; }
+.form__grupo .form__erro { margin-top: 6px; }
+.tem-erro input, .tem-erro textarea { box-shadow: inset 0 0 0 2px #B42318 !important; }
+.tem-erro .escolha { box-shadow: inset 0 0 0 1.5px rgba(180, 35, 24, .6); }
+.form__endereco { padding: 4px 14px 14px; margin-top: 12px; border-radius: 16px; background: rgba(243, 232, 215, .6); }
+@media (max-width: 360px) { .escolhas { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+  .carrinho__rodape { gap: 6px; padding-top: 12px; }
+  .carrinho__total strong { font-size: 1.4rem; }
+  .carrinho__nota { font-size: .78rem; line-height: 1.4; }
+  .carrinho__enviar { min-height: 52px; }
+  .carrinho__limpar { padding: 2px; font-size: .82rem; }
+}

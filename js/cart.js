@@ -231,6 +231,17 @@
   });
 
   /* ---------- Carrinho ---------- */
+  var RECEBER = Array.isArray(CFG.services) && CFG.services.length ? CFG.services : ["Entrega", "Retirada no local"];
+  var PAGAR = Array.isArray(CFG.payments) && CFG.payments.length ? CFG.payments : ["Pix", "Dinheiro", "Cartão de crédito", "Cartão de débito"];
+  var CAMPOS = ["nome", "telefone", "tipo", "rua", "numero", "bairro", "complemento", "referencia", "pagamento", "troco", "obs"];
+  function campo(nome, rotulo, controle, classe) {
+    return '<label class="campo ' + (classe || "") + '" data-campo="' + nome + '"><span>' + rotulo + "</span>" + controle +
+      '<em class="form__erro" data-erro="' + nome + '"></em></label>';
+  }
+  function ehEntrega(tipo) { return /entrega/i.test(tipo || "") && !/retir/i.test(tipo || ""); }
+  function ehDinheiro(pg) { return /dinheiro/i.test(pg || ""); }
+  estado.cliente = estado.cliente || { nome: estado.nome || "", obs: estado.obs || "" };
+
   var jCarrinho = criarPainel("painel-carrinho", "Seu carrinho");
   $(".painel", jCarrinho).innerHTML =
     '<header class="carrinho__topo">' +
@@ -245,24 +256,130 @@
         "<p>Escolha seus lanches, pizzas e pastéis no cardápio.</p>" +
         '<button type="button" class="btn btn--vinho" data-ir-cardapio>Ver cardápio</button>' +
       "</div>" +
-      '<div class="carrinho__dados" data-dados>' +
-        '<label class="campo"><span>Seu nome</span><input type="text" name="nome" autocomplete="name" maxlength="60" placeholder="Como podemos te chamar?"></label>' +
-        '<label class="campo"><span>Observações do pedido</span><textarea name="obs" rows="3" maxlength="400" placeholder="Endereço para entrega ou retirada, troco, forma de pagamento..."></textarea></label>' +
+      '<form class="carrinho__dados" data-dados novalidate>' +
+        '<h3 class="form__titulo">Seus dados</h3>' +
+        campo("nome", "Nome <b class=\"form__obrig\">*</b>", '<input type="text" name="nome" autocomplete="name" maxlength="60" required placeholder="Seu nome">') +
+        campo("telefone", "Telefone / WhatsApp <b class=\"form__obrig\">*</b>", '<input type="tel" name="telefone" autocomplete="tel-national" inputmode="tel" maxlength="16" required placeholder="(22) 99999-9999">') +
+        '<fieldset class="form__grupo" data-grupo="tipo"><legend>Como prefere receber? <span class="form__obrig">*</span></legend>' +
+          '<div class="escolhas">' + RECEBER.map(function (r) {
+            return '<label class="escolha"><input type="radio" name="tipo" value="' + esc(r) + '" required><span>' + esc(r) + "</span></label>";
+          }).join("") + "</div>" +
+          '<p class="form__erro" data-erro="tipo"></p>' +
+        "</fieldset>" +
+        '<div class="form__endereco" data-endereco hidden>' +
+          '<div class="form__linha">' +
+            campo("rua", "Rua <b class=\"form__obrig\">*</b>", '<input type="text" name="rua" autocomplete="address-line1" maxlength="80" placeholder="Nome da rua">') +
+            campo("numero", "Número <b class=\"form__obrig\">*</b>", '<input type="text" name="numero" inputmode="numeric" maxlength="10" placeholder="Nº">', "campo--num") +
+          "</div>" +
+          campo("bairro", "Bairro <b class=\"form__obrig\">*</b>", '<input type="text" name="bairro" autocomplete="address-level3" maxlength="60" placeholder="Bairro">') +
+          campo("complemento", "Complemento <small>(opcional)</small>", '<input type="text" name="complemento" autocomplete="address-line2" maxlength="60" placeholder="Apto, casa, bloco...">') +
+          campo("referencia", "Ponto de referência <small>(opcional)</small>", '<input type="text" name="referencia" maxlength="80" placeholder="Perto de...">') +
+        "</div>" +
+        '<fieldset class="form__grupo" data-grupo="pagamento"><legend>Forma de pagamento <span class="form__obrig">*</span></legend>' +
+          '<div class="escolhas escolhas--2">' + PAGAR.map(function (r) {
+            return '<label class="escolha"><input type="radio" name="pagamento" value="' + esc(r) + '" required><span>' + esc(r) + "</span></label>";
+          }).join("") + "</div>" +
+          '<p class="form__erro" data-erro="pagamento"></p>' +
+        "</fieldset>" +
+        '<div data-troco hidden>' +
+          campo("troco", "Troco para quanto? <small>(opcional)</small>", '<input type="text" name="troco" inputmode="decimal" maxlength="10" placeholder="Ex.: 100">') +
+        "</div>" +
+        campo("obs", "Observações do pedido <small>(opcional)</small>", '<textarea name="obs" rows="2" maxlength="300" placeholder="Algo que a loja precisa saber?"></textarea>') +
+      "</form>" +
       "</div>" +
     "</div>" +
     '<footer class="carrinho__rodape" data-rodape>' +
       '<div class="carrinho__total"><span>Total</span><strong data-total>R$ 0,00</strong></div>' +
-      '<p class="carrinho__nota">Entrega, taxa e pagamento são combinados com a loja no WhatsApp.</p>' +
+      '<p class="carrinho__nota">A taxa de entrega, se houver, é confirmada pela loja no WhatsApp.</p>' +
       '<button type="button" class="btn btn--wa btn--lg carrinho__enviar" data-enviar><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span>Enviar pedido pelo WhatsApp</span></button>' +
       '<button type="button" class="carrinho__limpar" data-limpar>Esvaziar carrinho</button>' +
     "</footer>";
 
-  var inpNome = $('input[name="nome"]', jCarrinho);
-  var inpObs = $('textarea[name="obs"]', jCarrinho);
-  inpNome.value = estado.nome || "";
-  inpObs.value = estado.obs || "";
-  inpNome.addEventListener("input", function () { estado.nome = inpNome.value; salvar(); });
-  inpObs.addEventListener("input", function () { estado.obs = inpObs.value; salvar(); });
+  var form = $("[data-dados]", jCarrinho);
+  var cli = estado.cliente;
+  CAMPOS.forEach(function (n) {
+    var els = form.elements[n];
+    if (!els || cli[n] == null) return;
+    if (els.length && els[0] && els[0].type === "radio") { $$('input[name="' + n + '"]', form).forEach(function (r) { r.checked = r.value === cli[n]; }); }
+    else els.value = cli[n];
+  });
+  function mascaraFone(v) {
+    var d = v.replace(/\D/g, "").slice(0, 11);
+    if (d.length <= 2) return d.length ? "(" + d : "";
+    if (d.length <= 6) return "(" + d.slice(0, 2) + ") " + d.slice(2);
+    if (d.length <= 10) return "(" + d.slice(0, 2) + ") " + d.slice(2, 6) + "-" + d.slice(6);
+    return "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7);
+  }
+  function condicionais() {
+    var tipo = cli.tipo, pg = cli.pagamento;
+    $("[data-endereco]", form).hidden = !ehEntrega(tipo);
+    $("[data-troco]", form).hidden = !ehDinheiro(pg);
+  }
+  function lerForm() {
+    CAMPOS.forEach(function (n) {
+      var el = form.elements[n];
+      if (!el) return;
+      if (el.length && el[0] && el[0].type === "radio") { var c = $('input[name="' + n + '"]:checked', form); cli[n] = c ? c.value : ""; }
+      else cli[n] = el.value;
+    });
+  }
+  form.addEventListener("input", function (e) {
+    if (e.target.name === "telefone") e.target.value = mascaraFone(e.target.value);
+    lerForm(); condicionais(); salvar();
+    if (e.target.name) limparErro(e.target.name);
+  });
+  form.addEventListener("change", function (e) { lerForm(); condicionais(); salvar(); if (e.target.name) limparErro(e.target.name); });
+  form.addEventListener("submit", function (e) { e.preventDefault(); enviar(); });
+  condicionais();
+
+  function erro(nome, msg) {
+    var box = $('[data-erro="' + nome + '"]', form);
+    if (box) box.textContent = msg;
+    var alvo = $('[name="' + nome + '"]', form);
+    $$('[name="' + nome + '"]', form).forEach(function (el) { el.setAttribute("aria-invalid", "true"); if (box) { box.id = "erro-" + nome; el.setAttribute("aria-describedby", box.id); } });
+    var wrap = $('[data-campo="' + nome + '"], [data-grupo="' + nome + '"]', form);
+    if (wrap) wrap.classList.add("tem-erro");
+    return alvo;
+  }
+  function limparErro(nome) {
+    var box = $('[data-erro="' + nome + '"]', form);
+    if (box) box.textContent = "";
+    $$('[name="' + nome + '"]', form).forEach(function (el) { el.removeAttribute("aria-invalid"); });
+    var wrap = $('[data-campo="' + nome + '"], [data-grupo="' + nome + '"]', form);
+    if (wrap) wrap.classList.remove("tem-erro");
+  }
+  function validar() {
+    CAMPOS.forEach(limparErro);
+    var primeiro = null;
+    function f(n, m) { var a = erro(n, m); if (!primeiro) primeiro = a; }
+    if (!(cli.nome || "").trim()) f("nome", "Informe seu nome.");
+    var dig = (cli.telefone || "").replace(/\D/g, "");
+    if (dig.length < 10) f("telefone", "Informe um telefone com DDD.");
+    if (!cli.tipo) f("tipo", "Escolha entrega ou retirada.");
+    if (ehEntrega(cli.tipo)) {
+      if (!(cli.rua || "").trim()) f("rua", "Informe a rua.");
+      if (!(cli.numero || "").trim()) f("numero", "Informe o número.");
+      if (!(cli.bairro || "").trim()) f("bairro", "Informe o bairro.");
+    }
+    if (!cli.pagamento) f("pagamento", "Escolha a forma de pagamento.");
+    if (ehDinheiro(cli.pagamento) && (cli.troco || "").trim()) {
+      var v = parseFloat(cli.troco.replace(/[^\d,.]/g, "").replace(",", "."));
+      if (!(v > 0)) f("troco", "Digite só o valor, ex.: 100.");
+      else if (v < totais().total) f("troco", "O troco precisa ser maior que o total (" + preco(totais().total) + ").");
+    }
+    if (primeiro) {
+      primeiro.scrollIntoView({ behavior: "smooth", block: "center" });
+      primeiro.focus({ preventScroll: true });
+      avisar("Confira os campos destacados");
+      return false;
+    }
+    return true;
+  }
+  function enviar() {
+    lerForm();
+    if (!validar()) return;
+    window.open(M.waLink(mensagemPedido()), "_blank", "noopener");
+  }
 
   function desenharLista() {
     var lista = $("[data-lista]", jCarrinho);
@@ -333,9 +450,7 @@
       var c = $("#cardapio"); if (c) c.scrollIntoView({ behavior: "smooth" });
       return;
     }
-    if (e.target.closest("[data-enviar]")) {
-      window.open(M.waLink(mensagemPedido()), "_blank", "noopener");
-    }
+    if (e.target.closest("[data-enviar]")) enviar();
   });
 
   /** Texto do pedido que vai para o WhatsApp. */
@@ -348,8 +463,24 @@
       if (i.note) linhas.push("   Obs.: " + i.note);
     });
     linhas.push("", "*Total: " + preco(totais().total) + "*");
-    if (estado.nome && estado.nome.trim()) linhas.push("", "Nome: " + estado.nome.trim());
-    if (estado.obs && estado.obs.trim()) linhas.push((estado.nome && estado.nome.trim()) ? "Observações: " + estado.obs.trim() : "\nObservações: " + estado.obs.trim());
+    var c = estado.cliente || {};
+    var t = function (v) { return (v || "").trim(); };
+    linhas.push("", "*Cliente*", "Nome: " + t(c.nome), "Telefone: " + t(c.telefone));
+    if (ehEntrega(c.tipo)) {
+      linhas.push("", "*" + c.tipo + "*", t(c.rua) + ", " + t(c.numero) + " - " + t(c.bairro));
+      if (t(c.complemento)) linhas.push("Complemento: " + t(c.complemento));
+      if (t(c.referencia)) linhas.push("Referência: " + t(c.referencia));
+    } else if (c.tipo) {
+      linhas.push("", "*" + c.tipo + "*");
+    }
+    var pg = "*Pagamento:* " + (c.pagamento || "");
+    if (ehDinheiro(c.pagamento)) {
+      var v = parseFloat((c.troco || "").replace(/[^\d,.]/g, "").replace(",", "."));
+      pg += v > 0 ? " (troco para " + preco(v) + ")" : " (sem troco)";
+    }
+    linhas.push("", pg);
+    if (t(c.obs)) linhas.push("", "Observações: " + t(c.obs));
+    if (ehEntrega(c.tipo)) linhas.push("", "Taxa de entrega a confirmar pela loja.");
     linhas.push("", "Pedido feito pelo site.");
     return linhas.join("\n");
   }
