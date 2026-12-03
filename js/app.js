@@ -177,7 +177,7 @@
   }
 
   /* ---------- Cardápio ---------- */
-  var ICONES = { lanche: "#i-lanche", pizza: "#i-pizza", pastel: "#i-pastel" };
+  var ICONES = { lanche: "#i-lanche", pizza: "#i-pizza", pastel: "#i-pastel", copo: "#i-copo" };
 
   function cartaoProduto(p) {
     var disponivel = p.available !== false;
