@@ -20,7 +20,7 @@ Abra uma pasta com servidor local: `python3 -m http.server` dentro desta pasta e
 Preencha `products` em `js/menu-data.js` (o formato está documentado no topo do arquivo). O site cria sozinho as abas por categoria, os cartões, preços em R$ e o botão "Pedir" que abre o WhatsApp com o nome do produto. Fotos reais vão em `img/cardapio/`.
 
 ## Carrinho (feito em 03/12/2026)
-`js/cart.js`: botão "Adicionar" em cada item (itens com tamanho ou adicionais abrem uma janela de opções com quantidade e observação), carrinho no cabeçalho e na barra de baixo, quantidades, remover, nome e observações do cliente, total e "Enviar pedido pelo WhatsApp" com o pedido formatado. O carrinho fica salvo no navegador. Taxa de entrega e pagamento ficam para combinar no WhatsApp (não foram informados).
+`js/cart.js`: botão "Adicionar" em cada item (itens com tamanho ou adicionais abrem uma janela de opções com quantidade e observação), carrinho no cabeçalho e na barra de baixo, quantidades, remover, nome e observações do cliente, total e "Enviar pedido pelo WhatsApp" com o pedido formatado. O carrinho fica salvo no navegador. Na finalização o cliente informa nome, telefone, entrega ou retirada (com endereço), forma de pagamento (troco se for dinheiro) e observações, com validação. As opções vêm de `services` e `payments` em `js/config.js` (padrão: Entrega/Retirada no local; Pix, Dinheiro, Cartão de crédito, Cartão de débito). A taxa de entrega é confirmada pela loja no WhatsApp.
 
 Ao atualizar CSS/JS, aumente o `?v=` nos links do `index.html` para o navegador baixar a versão nova.
 
