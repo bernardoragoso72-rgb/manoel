@@ -198,7 +198,6 @@
     var selo = !disponivel ? '<span class="produto__selo produto__selo--off">Indisponível</span>'
       : promo ? '<span class="produto__selo">' + esc(promo.label || "Promoção") + "</span>" : "";
 
-    var msg = "Olá! Gostaria de pedir: " + p.name + (temTamanhos && p.sizes.length > 1 ? " (qual tamanho?)" : "") + ".";
 
     return '<article class="produto' + (disponivel ? "" : " is-off") + '" data-produto="' + esc(p.id) + '">' +
       '<div class="produto__foto' + (p.image ? "" : " produto__foto--vazia") + '">' + foto + selo + "</div>" +
@@ -210,7 +209,7 @@
         (Array.isArray(p.extras) && p.extras.length ? '<p class="produto__ing">Adicionais: ' + p.extras.map(function (x) { return esc(x.name) + " (+" + Manoel.preco(x.price) + ")"; }).join(", ") + "</p>" : "") +
         '<div class="produto__rodape">' + precoHtml +
           (disponivel
-            ? '<a class="btn btn--vinho" data-wa="' + esc(msg) + '" aria-label="Pedir ' + esc(p.name) + ' pelo WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span>Pedir</span></a>'
+            ? '<button class="btn btn--vinho" type="button" data-add="' + esc(p.id) + '" aria-label="Adicionar ' + esc(p.name) + ' ao carrinho"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>Adicionar</span></button>'
             : "") +
         "</div>" +
       "</div>" +

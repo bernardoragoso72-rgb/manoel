@@ -19,8 +19,10 @@ Abra uma pasta com servidor local: `python3 -m http.server` dentro desta pasta e
 ## Fase 2: cardápio oficial
 Preencha `products` em `js/menu-data.js` (o formato está documentado no topo do arquivo). O site cria sozinho as abas por categoria, os cartões, preços em R$ e o botão "Pedir" que abre o WhatsApp com o nome do produto. Fotos reais vão em `img/cardapio/`.
 
-## Fase 3: carrinho
-Pontos de integração prontos em `js/app.js`: `Manoel.waLink(mensagem)` (monta o link do WhatsApp) e `Manoel.preco(valor)` (formata R$). O carrinho entra substituindo o botão "Pedir" do `cartaoProduto()` por "Adicionar", e o checkout usa `Manoel.waLink()` com o resumo do pedido.
+## Carrinho (feito em 03/12/2026)
+`js/cart.js`: botão "Adicionar" em cada item (itens com tamanho ou adicionais abrem uma janela de opções com quantidade e observação), carrinho no cabeçalho e na barra de baixo, quantidades, remover, nome e observações do cliente, total e "Enviar pedido pelo WhatsApp" com o pedido formatado. O carrinho fica salvo no navegador. Taxa de entrega e pagamento ficam para combinar no WhatsApp (não foram informados).
+
+Ao atualizar CSS/JS, aumente o `?v=` nos links do `index.html` para o navegador baixar a versão nova.
 
 ## Antes de publicar
 - Trocar `og:image` e `canonical` em `index.html` pelo endereço completo do site (ex.: https://usuario.github.io/manoel/img/og.jpg), para a prévia aparecer no WhatsApp.
