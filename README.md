@@ -1,0 +1,27 @@
+# Manoel Lanches — site (fase 1)
+
+Site estático (HTML + CSS + JavaScript puro, sem dependências nem build). Abre em qualquer hospedagem estática (GitHub Pages, Netlify, etc.).
+
+## Estrutura
+- `index.html` — página única: Início, Sobre, Cardápio, Contato, rodapé e botão flutuante do WhatsApp.
+- `css/site.css` — todo o visual (cores do logo: vinho #7A1F2B, ouro #E8B437, carvão, creme).
+- `js/config.js` — dados da loja (WhatsApp, telefone e campos ainda não confirmados: endereço, horário, Instagram, pagamentos, atendimento). Campo `null` = escondido.
+- `js/menu-data.js` — cardápio. Vazio na fase 1 (o site mostra o aviso "cardápio em preparação").
+- `js/app.js` — menu do celular, links do WhatsApp, botão copiar número, animações e montagem do cardápio.
+- `img/` — logo recortado do perfil do WhatsApp (`logo.png`, `logo.webp`, `logo-192.png`), favicon, ícone do iPhone e imagem de compartilhamento (`og.jpg`).
+- `fonts/` — Bricolage Grotesque e Manrope hospedadas no próprio site (licença OFL).
+- `fonte/perfil-whatsapp-original.png` — print original usado para recortar o logo (não é carregado pelo site).
+
+## Como rodar
+Abra uma pasta com servidor local: `python3 -m http.server` dentro desta pasta e acesse http://localhost:8000.
+(Abrir o index.html direto com duplo clique também funciona, mas o navegador pode bloquear as fontes.)
+
+## Fase 2: cardápio oficial
+Preencha `products` em `js/menu-data.js` (o formato está documentado no topo do arquivo). O site cria sozinho as abas por categoria, os cartões, preços em R$ e o botão "Pedir" que abre o WhatsApp com o nome do produto. Fotos reais vão em `img/cardapio/`.
+
+## Fase 3: carrinho
+Pontos de integração prontos em `js/app.js`: `Manoel.waLink(mensagem)` (monta o link do WhatsApp) e `Manoel.preco(valor)` (formata R$). O carrinho entra substituindo o botão "Pedir" do `cartaoProduto()` por "Adicionar", e o checkout usa `Manoel.waLink()` com o resumo do pedido.
+
+## Antes de publicar
+- Trocar `og:image` e `canonical` em `index.html` pelo endereço completo do site (ex.: https://usuario.github.io/manoel/img/og.jpg), para a prévia aparecer no WhatsApp.
+- Fotos do topo e das categorias são ilustrativas (Unsplash, licença livre, carregadas de images.unsplash.com). Trocar pelas fotos reais quando houver.
