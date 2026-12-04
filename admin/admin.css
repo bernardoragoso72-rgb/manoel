@@ -1,0 +1,76 @@
+/* Painel do cardápio — usa as cores e componentes do site (css/site.css) */
+.adm { background: var(--areia); min-height: 100svh; }
+.adm-topo {
+  position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px max(16px, calc((100% - 900px) / 2)); background: var(--vinho-noite); color: #fff;
+}
+.adm-topo__marca { display: flex; align-items: center; gap: 10px; }
+.adm-topo__marca img { border-radius: 50%; box-shadow: 0 0 0 2px rgba(232, 180, 55, .7); }
+.adm-topo__marca strong { display: block; font-family: var(--f-display); font-size: 1.1rem; line-height: 1.1; }
+.adm-topo__marca span { font-size: .82rem; color: var(--ouro-claro); }
+.adm-topo__acoes { display: flex; gap: 6px; }
+.adm-link { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 0; border-radius: 999px; background: rgba(255,255,255,.08); color: #fff; font: inherit; font-weight: 700; font-size: .9rem; text-decoration: none; cursor: pointer; }
+.adm-link:hover { background: rgba(255,255,255,.16); }
+
+.adm-login { display: grid; place-items: center; padding: 48px 16px; }
+.adm-cartao { width: min(420px, 100%); padding: 28px; border-radius: 22px; background: var(--branco); box-shadow: var(--sombra); display: grid; gap: 6px; }
+.adm-cartao h1 { font-size: 1.6rem; color: var(--vinho-noite); }
+.adm-cartao p { color: var(--tinta-suave); font-size: .95rem; }
+.adm-cartao .btn { margin-top: 12px; }
+
+.adm-main { width: min(900px, calc(100% - 32px)); margin: 0 auto; padding: 24px 0 80px; }
+.adm-barra { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; }
+.adm-barra h1 { font-size: 2rem; color: var(--vinho-noite); }
+.adm-barra p { color: var(--tinta-suave); font-size: .92rem; }
+.adm-barra__acoes { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn--linha-esc { background: var(--branco); color: var(--vinho); box-shadow: inset 0 0 0 1.5px var(--linha); }
+.btn--linha-esc:hover { box-shadow: inset 0 0 0 1.5px var(--vinho); }
+.btn:disabled { opacity: .45; cursor: default; transform: none; }
+.adm-aviso { margin-top: 14px; padding: 10px 14px; border-radius: 12px; background: #FFF4D6; color: #6B4A00; font-weight: 700; font-size: .92rem; }
+
+.adm-cat { margin-top: 26px; }
+.adm-cat h2 { font-size: 1.25rem; color: var(--vinho-noite); display: flex; align-items: center; gap: 8px; }
+.adm-cat h2 small { font-family: var(--f-texto); font-size: .78rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--branco); color: var(--tinta-suave); }
+.adm-itens { margin-top: 10px; display: grid; gap: 8px; }
+.adm-item { display: grid; grid-template-columns: 52px 1fr auto auto; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; background: var(--branco); box-shadow: 0 1px 2px rgba(34, 9, 14, .06); }
+.adm-item.is-off { opacity: .6; }
+.adm-item__foto { width: 52px; height: 52px; border-radius: 12px; overflow: hidden; background: var(--vinho-escuro); }
+.adm-item__foto img { width: 100%; height: 100%; object-fit: cover; }
+.adm-item__nome { font-weight: 800; color: var(--vinho-noite); line-height: 1.25; }
+.adm-item__preco { font-size: .88rem; color: var(--tinta-suave); }
+.adm-vazio { margin-top: 8px; color: var(--tinta-suave); font-size: .92rem; }
+.adm-ic { width: 40px; height: 40px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--areia); color: var(--vinho); cursor: pointer; flex: none; }
+.adm-ic:hover { background: #EADBC4; }
+
+.adm-toggle { position: relative; display: inline-flex; cursor: pointer; }
+.adm-toggle input { position: absolute; z-index: 1; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.adm-toggle__trilho { width: 46px; height: 28px; border-radius: 999px; background: #CFC3B4; position: relative; transition: background-color .2s; }
+.adm-toggle__trilho::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .2s var(--ease); }
+.adm-toggle input:checked + .adm-toggle__trilho { background: #1F9D55; }
+.adm-toggle input:checked + .adm-toggle__trilho::after { transform: translateX(18px); }
+.adm-toggle input:focus-visible + .adm-toggle__trilho { outline: 3px solid var(--ouro); outline-offset: 2px; }
+
+.adm-edit select { width: 100%; font: inherit; padding: 12px 14px; border-radius: var(--raio-sm); border: 0; background: var(--branco); box-shadow: inset 0 0 0 1.5px var(--linha); }
+.adm-edit legend small { font-weight: 600; color: var(--tinta-suave); }
+.adm-linhas { display: grid; gap: 8px; }
+.adm-linha { display: grid; grid-template-columns: 1fr 110px 40px; gap: 8px; align-items: center; }
+.adm-linha input { width: 100%; font: inherit; padding: 10px 12px; border-radius: 10px; border: 0; background: var(--branco); box-shadow: inset 0 0 0 1.5px var(--linha); }
+.adm-mais { margin-top: 8px; border: 0; background: none; color: var(--vinho); font: inherit; font-weight: 800; font-size: .92rem; cursor: pointer; padding: 6px 0; }
+.adm-foto { display: flex; align-items: center; gap: 14px; }
+.adm-foto img { width: 96px; height: 72px; object-fit: cover; border-radius: 12px; }
+.adm-foto__btn { cursor: pointer; min-height: 44px; }
+.adm-foto__btn.is-carregando { opacity: .6; pointer-events: none; }
+.adm-foto__btn.is-carregando::after { content: "..."; }
+.adm-disp { margin-top: 18px; }
+.adm-excluir { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: #B42318; font: inherit; font-weight: 800; cursor: pointer; padding: 8px 4px; }
+.adm-edit .opcoes__rodape { justify-content: space-between; }
+.adm-edit .opcoes__add { flex: 0 1 220px; }
+
+@media (max-width: 560px) {
+  .adm-item { grid-template-columns: 44px 1fr auto auto; gap: 10px; padding: 10px; }
+  .adm-item__foto { width: 44px; height: 44px; }
+  .adm-barra__acoes { width: 100%; }
+  .adm-barra__acoes .btn { flex: 1; }
+  .adm-linha { grid-template-columns: 1fr 72px 36px; }
+  .adm-topo__marca span { display: none; }
+}

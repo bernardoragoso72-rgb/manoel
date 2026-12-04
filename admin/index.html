@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel | Manoel Lanches</title>
+  <link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="stylesheet" href="../css/site.css?v=5">
+  <link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body class="adm">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  </svg>
+
+  <header class="adm-topo">
+    <div class="adm-topo__marca">
+      <img src="../img/logo-192.png" width="40" height="40" alt="">
+      <div><strong>Manoel Lanches</strong><span>Painel do cardápio</span></div>
+    </div>
+    <div class="adm-topo__acoes" data-logado hidden>
+      <a class="adm-link" href="../" target="_blank" rel="noopener">Ver site <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      <button type="button" class="adm-link" data-sair>Sair</button>
+    </div>
+  </header>
+
+  <!-- LOGIN -->
+  <main class="adm-login" data-tela-login hidden>
+    <form class="adm-cartao" data-form-login>
+      <h1>Entrar no painel</h1>
+      <p>Cole a chave de acesso do painel. Ela fica salva só neste aparelho.</p>
+      <label class="campo"><span>Chave de acesso</span>
+        <input type="password" name="token" autocomplete="off" required placeholder="github_pat_...">
+      </label>
+      <p class="form__erro" data-erro-login></p>
+      <button class="btn btn--vinho btn--lg" type="submit">Entrar</button>
+    </form>
+  </main>
+
+  <!-- PAINEL -->
+  <main class="adm-main" data-tela-painel hidden>
+    <div class="adm-barra">
+      <div>
+        <h1>Cardápio</h1>
+        <p data-resumo></p>
+      </div>
+      <div class="adm-barra__acoes">
+        <button type="button" class="btn btn--linha-esc" data-novo><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>Novo item</span></button>
+        <button type="button" class="btn btn--wa" data-publicar disabled><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Publicar</span></button>
+      </div>
+    </div>
+    <p class="adm-aviso" data-pendente hidden>Você tem mudanças que ainda não foram publicadas.</p>
+    <div data-lista></div>
+  </main>
+
+  <!-- EDITAR ITEM -->
+  <div class="painel-fundo painel-opcoes" data-janela hidden>
+    <form class="painel adm-edit" role="dialog" aria-modal="true" aria-labelledby="edit-titulo" data-form-item novalidate>
+      <button type="button" class="painel__fechar" data-fechar aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div class="opcoes__corpo">
+        <h2 class="opcoes__nome" id="edit-titulo">Item</h2>
+
+        <label class="campo"><span>Nome *</span><input name="name" required maxlength="60"></label>
+        <label class="campo"><span>Categoria *</span><select name="category" data-sel-cat></select></label>
+        <label class="campo"><span>Descrição</span><textarea name="description" rows="2" maxlength="200"></textarea></label>
+
+        <fieldset class="form__grupo">
+          <legend>Preço</legend>
+          <div class="escolhas">
+            <label class="escolha"><input type="radio" name="tipoPreco" value="unico" checked><span>Preço único</span></label>
+            <label class="escolha"><input type="radio" name="tipoPreco" value="tamanhos"><span>Por tamanho</span></label>
+          </div>
+        </fieldset>
+        <label class="campo" data-preco-unico><span>Preço (R$) *</span><input name="price" inputmode="decimal" placeholder="Ex.: 18,50"></label>
+        <div data-preco-tamanhos hidden>
+          <div class="adm-linhas" data-linhas="sizes"></div>
+          <button type="button" class="adm-mais" data-add-linha="sizes">+ Adicionar tamanho</button>
+        </div>
+
+        <fieldset class="form__grupo">
+          <legend>Adicionais <small>(opcional)</small></legend>
+          <div class="adm-linhas" data-linhas="extras"></div>
+          <button type="button" class="adm-mais" data-add-linha="extras">+ Adicionar adicional</button>
+        </fieldset>
+
+        <fieldset class="form__grupo">
+          <legend>Foto</legend>
+          <div class="adm-foto">
+            <img data-foto-prev alt="" hidden>
+            <div>
+              <label class="btn btn--linha-esc adm-foto__btn">Enviar foto<input type="file" accept="image/*" data-foto-arq hidden></label>
+              <button type="button" class="adm-mais" data-foto-tirar hidden>Remover foto</button>
+            </div>
+          </div>
+        </fieldset>
+
+        <label class="escolha adm-disp"><input type="checkbox" name="available"><span>Disponível para pedido</span></label>
+        <p class="form__erro" data-erro-item></p>
+      </div>
+      <div class="opcoes__rodape">
+        <button type="button" class="adm-excluir" data-excluir><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg><span>Excluir</span></button>
+        <button type="submit" class="btn btn--vinho opcoes__add" style="justify-content:center">Salvar item</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+  <script src="admin.js?v=1"></script>
+</body>
+</html>

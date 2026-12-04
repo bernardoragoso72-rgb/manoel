@@ -27,3 +27,8 @@ Ao atualizar CSS/JS, aumente o `?v=` nos links do `index.html` para o navegador 
 ## Antes de publicar
 - Trocar `og:image` e `canonical` em `index.html` pelo endereço completo do site (ex.: https://usuario.github.io/manoel/img/og.jpg), para a prévia aparecer no WhatsApp.
 - Fotos do topo e das categorias são ilustrativas (Unsplash, licença livre, carregadas de images.unsplash.com). Trocar pelas fotos reais quando houver.
+
+## Painel do cardápio (admin/)
+Endereço: `/manoel/admin/`. Edita `js/menu-data.js` direto no GitHub: liga/desliga disponibilidade, edita nome, categoria, descrição, preço (único ou por tamanho), adicionais e foto (enviada para `img/cardapio/`), cria e exclui itens. "Publicar" grava o arquivo e atualiza o `?v=` do cardápio no `index.html`; o site atualiza em 1 a 2 minutos.
+Acesso: token do GitHub fine-grained da conta bernardoragoso72-rgb, só com o repositório `manoel` e permissão Contents: Read and write. Fica salvo só no navegador de quem entrou.
+Atenção: depois que o painel for usado, o repositório passa a ser a versão oficial do cardápio. Antes de editar à mão, puxe a versão do GitHub.
